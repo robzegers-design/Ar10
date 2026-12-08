@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123b36"><title>Windmolen AR</title>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123b36"><title>Windverzet A73 - Windmolen Visuluasatie</title>
 <style>
 :root{--brand:#b52f32;--brand2:#d84a4d;--panel:#29292be8;--line:#ffffff38;--paper:#f0ede7;--ink:#242426}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:system-ui,Arial}
@@ -20,17 +20,17 @@ input[type=range]{display:block;width:100%;height:17px;margin:0;accent-color:var
 @media (orientation: landscape){body > :not(#rotateNotice){display:none!important}#rotateNotice{display:flex}html,body{background:#171719!important}}
 </style></head><body>
 <div id="rotateNotice" role="status" aria-live="polite"><div class="inner"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="5" width="24" height="42" rx="4" transform="rotate(90 32 26)"/><path d="M14 52h36M24 46l-5 6m21-6 5 6"/><path d="M26 18l6-6 6 6M32 12v18"/></svg><div><strong>Draai je telefoon naar staande stand</strong></div><div style="font-size:14px;opacity:.82;margin-top:8px">Windmolen AR werkt alleen wanneer je telefoon rechtop wordt gehouden.</div></div></div><video id="cam" autoplay playsinline muted></video><canvas id="overlay"></canvas>
-<div class="top"><div class="logo" aria-label="Windmolen"><svg viewBox="0 0 32 32" role="img" aria-label="Windmolen"><path d="M15 16 L13 30 L17 30 L17 16 Z" fill="white"/><circle cx="16" cy="13" r="2.4" fill="white"/><path d="M15 11 L13 1 Q16 0 18 2 L17 12 Z M18 14 L29 17 Q30 20 27 21 L17 16 Z M14 14 L5 23 Q2 22 3 19 L14 12 Z" fill="white"/></svg></div><div><h1>Windmolen AR</h1><div class="sub">Afstandsvisualisatie voor Android</div></div></div>
+<div class="top"><div class="logo" aria-label="Windmolen"><svg viewBox="0 0 32 32" role="img" aria-label="Windmolen"><path d="M15 16 L13 30 L17 30 L17 16 Z" fill="white"/><circle cx="16" cy="13" r="2.4" fill="white"/><path d="M15 11 L13 1 Q16 0 18 2 L17 12 Z M18 14 L29 17 Q30 20 27 21 L17 16 Z M14 14 L5 23 Q2 22 3 19 L14 12 Z" fill="white"/></svg></div><div><h1>Windmolen AR</h1><div class="sub">Visualisatie Windpark A73 met behulp van de telefoon</div></div></div>
 <section class="panel">
-<div class="field"><div class="label"><span>Planvariant</span></div><select id="variantSelect" aria-label="Kies planvariant" style="width:100%;padding:7px;border-radius:8px;background:#29292b;color:#fff;border:1px solid #ffffff38;font:inherit"><option value="A">Variant A · 225 m · 11 turbines</option><option value="B">Variant B · 250 m · 8 turbines</option><option value="C" selected>Variant C · 270 m · 8 turbines</option></select></div>
+<div class="field"><div class="label"><span>Planvariant</span></div><select id="variantSelect" aria-label="Kies planvariant" style="width:100%;padding:7px;border-radius:8px;background:#29292b;color:#fff;border:1px solid #ffffff38;font:inherit"><option value="A">A · 225 m · 11 turbines</option><option value="B">B · 250 m · 8 turbines</option><option value="C" selected>C · 270 m · 8 turbines</option></select></div>
 <div class="field"><div class="label"><span>Standpunt / GPS</span><span class="val" id="gpsState">Sint Cornelisstraat 18</span></div></div>
 <div class="field"><div class="label"><span>Kompasrichting</span><span class="val" id="compassState">Niet actief</span></div></div>
 <div class="field"><div class="label"><span>Turbines in beeld</span><span class="val" id="visibleValue">0 / 8</span></div></div>
 <div class="field"><div class="label"><span>Dichtstbijzijnde molen</span><span class="val" id="nearestValue">Onbekend</span></div></div>
-<div class="note">Startstandpunt is Sint Cornelisstraat 18, Vortum-Mullem (coördinaat bij benadering). Je kunt ook je eigen GPS-locatie gebruiken; kompasrichting bepaalt de projectie. Hoogte volgt de gekozen variant. Rotordiameter: 195 m (instelling; controleer officiële specificatie). Locaties komen uit de bijgevoegde GPX-bestanden.</div>
+<div class="note">Startstandpunt Knullus - Vortum-Mullem (coördinaat bij benadering). Je kunt ook je eigen GPS-locatie gebruiken; kompasrichting bepaalt de projectie. Hoogte volgt de gekozen variant. Rotordiameter: 195 m (instelling; controleer officiële specificatie).</div>
 </section>
-<div class="actions"><button class="primary" id="start">Start camera</button><button id="gps">Gebruik mijn GPS</button><button id="fixed">Terug naar Sint Cornelisstraat 18</button><button id="compass">Activeer kompas</button><button id="night" aria-pressed="false">Nachtmodus: uit</button><button id="save">Bewaar beeld + gegevens</button></div>
-<div id="hint">Tik op <b>Start camera</b> en geef cameratoegang. De app start op Sint Cornelisstraat 18, Vortum-Mullem (coördinaat bij benadering). Tik op Gebruik mijn GPS om je eigen locatie te gebruiken. Activeer het kompas voor de juiste kijkrichting. Open via HTTPS.</div>
+<div class="actions"><button class="primary" id="start">Start camera</button><button id="gps">Gebruik mijn GPS</button><button id="fixed">Terug Knullus - Vortum-Mullem</button><button id="compass">Activeer kompas</button><button id="night" aria-pressed="false">Nachtmodus: uit</button><button id="save">Bewaar beeld + gegevens</button></div>
+<div id="hint">Tik op <b>Start camera</b> en geef cameratoegang. De app start op locatie Knillus, Vortum-Mullem (coördinaat bij benadering). Tik op Gebruik mijn GPS om je eigen locatie te gebruiken. Activeer het kompas voor de juiste kijkrichting. Open via HTTPS.</div>
 <div class="bottom"><div class="status"><b id="summary">Alternatief C · 8 turbines · 270 m</b><div id="msg">Posities zijn schattingen; visualisatie is indicatief.</div></div></div>
 <script>
 const $=id=>document.getElementById(id),cam=$('cam'),c=$('overlay'),ctx=c.getContext('2d');
@@ -46,7 +46,7 @@ function rpmFor(name){const n=Number((String(name).match(/\d+/)||['1'])[0]);retu
 function animateRotor(){const now=performance.now();if(lastRotorTick){const dt=Math.min(100,now-lastRotorTick)/1000;for(const t of TURBINES){const key=selectedVariant+'-'+t.name;rotorAngles[key]=((rotorAngles[key]||0)+dt*(Math.min(MAX_ROTOR_RPM,rpmFor(t.name))*2*Math.PI/60))%(2*Math.PI)}}lastRotorTick=now;draw()}
 function startRotorAnimation(){if(rotorTimer)return;lastRotorTick=0;rotorTimer=setInterval(animateRotor,40)}
 
-const FIXED_POS={lat:51.619917271186,lon:5.9777661961472}; // benadering: middelpunt Sint Cornelisstraat, geen exact huispunt
+const FIXED_POS={lat:51.619917271186,lon:5.9777661961472}; // benadering: middelpunt Knullus, geen exact huispunt
 let stream=null,facing='environment',shown=true,night=false,userPos={...FIXED_POS},locationMode='fixed',gpsWatchId=null,blinkOn=true,blinkTimer=null,headingDeg=null,orientationHandler=null,compassListening=false;
 function resize(){c.width=Math.round(innerWidth*devicePixelRatio);c.height=Math.round(innerHeight*devicePixelRatio);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';draw()}
 function fmt(v){return Number(v).toLocaleString('nl-NL',{maximumFractionDigits:0})}
